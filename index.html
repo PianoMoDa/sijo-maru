@@ -116,7 +116,7 @@ main{min-height:68vh}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif)}h1{font-
 .ink-work{border-left:2px solid #9b5e50;margin:1rem 0;padding:2px 0 2px 14px}.ink-work h3{font-size:.8rem;color:var(--sub);font-weight:500}.ink-work a{display:inline-grid;text-decoration:none}.ink-work strong{font:600 1.08rem var(--serif)}.ink-work a:hover strong{text-decoration:underline}.ink-work span,.poem-listen{font-size:.85rem;color:var(--sub)}.poem-listen{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:6px 0 12px}.poem-listen button{min-height:36px}
 @media print{.poem-listen,.ink-work{display:none}}
 
-.media-section{margin:12px 0 18px;display:grid;gap:9px}.media-section details{border:1px solid #dcd8d0;border-radius:5px;background:#fffefa;padding:10px 14px;min-width:0}.media-section details summary{color:#483a2f;cursor:pointer;font-size:.92rem}.media-section .poem-listen{margin:0}.performance[open],.studio[open]{max-width:640px}.video-host{aspect-ratio:16/9;margin-top:10px;background:#171717}.video-host iframe{display:block;width:100%;height:100%;border:0}.media-credit,.studio small,.recording-link,.studio #voice-status{font-size:.83rem}.media-credit{margin-top:7px}.studio small{display:block;color:#68645e;margin-top:7px}.studio audio:not([hidden]){display:block;width:100%;margin-top:10px}.studio [hidden]{display:none!important}.result-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.result-actions label{cursor:pointer}@media(max-width:520px){.results-head{flex-wrap:wrap}.result-actions{gap:8px}}
+.media-section{margin:12px 0 18px;display:grid;gap:9px}.media-section details{border:1px solid #dcd8d0;border-radius:5px;background:#fffefa;padding:10px 14px;min-width:0}.media-section details summary{color:#483a2f;cursor:pointer;font-size:.92rem}.media-section .poem-listen{margin:0}.performance{max-width:360px}.performance-title{font-size:.9rem;color:#483a2f}.video-host{width:min(100%,360px);aspect-ratio:16/9;margin-top:6px;background:#171717;border-radius:4px;overflow:hidden}.video-host iframe{display:block;width:100%;height:100%;border:0}.media-credit,.studio small,.recording-link,.studio #voice-status{font-size:.83rem}.media-credit{margin-top:7px}.studio small{display:block;color:#68645e;margin-top:7px}.studio audio:not([hidden]){display:block;width:100%;margin-top:10px}.studio [hidden]{display:none!important}.result-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.result-actions label{cursor:pointer}@media(max-width:520px){.results-head{flex-wrap:wrap}.result-actions{gap:8px}}
 .recitation{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.recitation label{font-size:.94rem;font-weight:600}.recitation small{font-weight:400;color:#675d55;font-size:.75rem;margin-left:.25rem}.recitation audio{display:block;max-width:100%;height:40px}@media(max-width:450px){.recitation{display:grid;gap:5px}.recitation audio{width:100%}}
 </style><script type="text/plain" id="font-licenses">
 LXGW WenKai KR (subset)
@@ -245,7 +245,7 @@ body.modern::before{opacity:.035;mix-blend-mode:screen}
 .modern-work h2{font:500 clamp(1.35rem,2.5vw,1.78rem)/1.45 var(--serif);letter-spacing:-.035em;margin:0;color:#f4efe4}
 .modern-work h2 sup{font:400 .58em var(--hanja-face);color:#b3b6ae;vertical-align:super;margin-left:.08em}
 .modern-work p{color:#c4cbbf;font-size:.93rem;margin:4px 0 0}
-.modern-access{text-align:right;flex-shrink:0}
+.modern-access{text-align:right;flex-shrink:0}.modern-works li:has(.video-host){flex-wrap:wrap}.modern-works li>.video-host{flex:0 0 auto;margin-top:0}
 .modern-access>span{font-size:.85rem;color:#bfc7b7}
 .modern-access a{display:inline-flex;align-items:center;gap:.52em;min-height:42px;text-decoration:none;color:#f2ecda;border-bottom:1px solid #8a967e;font-size:.94rem;font-weight:600}
 .modern-access a:hover,.modern-access a:focus-visible{color:white;border-color:white}
@@ -272,6 +272,8 @@ body.modern::before{opacity:.035;mix-blend-mode:screen}
 .personal-controls{gap:12px 22px}
 .personal-controls label{display:inline-flex;align-items:center;gap:7px}
 .personal-pages{justify-content:space-between;margin:16px 0;border-top:1px solid #aca998;padding-top:15px;font-variant-numeric:tabular-nums}
+@media screen{#personal-lines{--cell:calc(min(72px,(100cqw - 8px) / (var(--cols) + .55)) * var(--paper-scale));--group-cell:calc(min(72px,(100cqw - 36px) / (var(--preview-columns) * (var(--cols) + .55))) * var(--paper-scale));display:grid;grid-template-columns:repeat(var(--preview-columns),minmax(0,1fr));column-gap:12px;direction:ltr}#personal-sheet{container-type:inline-size}#personal-lines[data-group=true] .fold-page{--cell:var(--group-cell)}#personal-lines .fold-page{justify-self:center}
+@container (max-width: 420px){#personal-lines[data-wide=true]{grid-template-columns:1fr}#personal-lines[data-wide=true] .fold-page{--cell:calc(min(72px,(100cqw - 8px) / (var(--cols) + .55)) * var(--paper-scale))}}}
 .personal-editor button:disabled{opacity:.42;cursor:default}
 .personal-editor .fold-cell.vacant{font-size:min(14px,calc(var(--cell)*.27))}
 .personal-editor .vacant-number{max-width:95%;border-width:min(1px,calc(var(--cell)*.025))}
@@ -568,28 +570,21 @@ function calligraphyLink(p){
  if(!work)return '';
  return `<section class="ink-work screen"><h3>이 시조를 쓴 글씨</h3><a target="_blank" rel="noopener noreferrer" href="${esc(work.url)}"><strong>${esc(work.title)}</strong><span>글씨 ${esc(work.artist)} · ${esc(work.museum)} 소장 ↗</span></a></section>`;
 }
+function youtubePlayer(url,title){
+ const target=new URL(url);
+ const id=target.searchParams.get('v');
+ if(target.hostname!=='www.youtube.com'||target.pathname!=='/watch'||!/^[a-zA-Z0-9_-]{11}$/.test(id||''))return '';
+ return '<div class="video-host"><iframe title="'+esc(title)+'" src="https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+}
 function recordingMarkup(p){
  const links=[p.performance,p.recording].filter(Boolean);
  return links.map(r=>{
-  const target=new URL(r.url);
-  const id=target.hostname==='www.youtube.com' && target.pathname==='/watch' ? target.searchParams.get('v') : '';
-  const title=esc(r.label),provider=esc(r.provider);
-  if(id && /^[a-zA-Z0-9_-]{11}$/.test(id)){
-   return '<details class="performance"><summary>시조창 영상 · '+provider+'</summary><div class="video-host" data-video="'+id+'" data-title="'+title+'"></div><div class="media-credit">'+esc(r.detail||'')+' <a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a></div></details>';
+  const provider=esc(r.provider),player=youtubePlayer(r.url,r.label);
+  if(player){
+   return '<div class="performance"><div class="performance-title">시조창 영상 · '+provider+'</div>'+player+'<div class="media-credit">'+esc(r.detail||'')+' <a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a></div></div>';
   }
   return '<a class="recording-link" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">시조창 '+(r.kind==='video'?'영상':'음원')+' · '+provider+' ↗</a>';
  }).join('');
-}
-function enablePerformances(){
- document.querySelectorAll('.performance').forEach(panel=>panel.addEventListener('toggle',()=>{
-  const host=panel.querySelector('.video-host');
-  if(!panel.open){host.replaceChildren();return}
-  if(host.firstChild)return;
-  const frame=document.createElement('iframe');
-  frame.title=host.dataset.title;frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src='https://www.youtube-nocookie.com/embed/'+host.dataset.video+'?playsinline=1';
-  frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;host.append(frame);
- }));
 }
 
 function stopReading(){
@@ -649,7 +644,7 @@ function displayPoem(p, keepVariantOpen=false){
  <div class="practice-nav">${at>0?`<a class="barlink" href="${esc(url(items[at-1].id))}">이전 작품</a>`:'<span></span>'}${at>=0&&at<items.length-1?`<a class="barlink" href="${esc(url(items[at+1].id))}">다음 작품</a>`:''}</div></article>`;
  if(diff){$('#bookText').onclick=()=>{compareId=null;displayPoem(p,true);$('#bookText').focus({preventScroll:true})};$('#compareText').onclick=()=>{compareId=p.id;displayPoem(p,true);$('#compareText').focus({preventScroll:true})}}
  drawWriting(shown);
- attachRecitation(p.recitation[comparing?1:0]);enablePerformances();
+ attachRecitation(p.recitation[comparing?1:0]);
  const tabs=Array.from(document.querySelectorAll('[data-reader-mode]'));
  tabs.forEach((button,i)=>{
    button.onclick=()=>{
@@ -717,7 +712,7 @@ function modernPage(params){
   $('#modern-empty').hidden=works.length>0;
   $('#modern-works').innerHTML=works.map(work=>{
    const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" aria-label="'+esc(work.title+' '+label+' (새 창)')+'" href="'+esc(url)+'">'+label+' <span aria-hidden="true">↗</span></a>';
-   return '<li><div class="modern-work"><h2>'+esc(work.title).replace(/\(([\u3400-\u9fff]+)\)/g,'<sup>$1</sup>')+'</h2><p>'+esc(work.poet)+'</p></div><div class="modern-access"><span>'+esc(work.publication)+'</span><div>'+(work.textUrl?link(work.textUrl,work.textLabel||'원문 보기'):'')+(work.audioUrl?link(work.audioUrl,'낭독 듣기'):'')+'</div></div></li>';
+   return '<li><div class="modern-work"><h2>'+esc(work.title).replace(/\(([\u3400-\u9fff]+)\)/g,'<sup>$1</sup>')+'</h2><p>'+esc(work.poet)+'</p></div><div class="modern-access"><span>'+esc(work.publication)+'</span><div>'+(work.textUrl?link(work.textUrl,work.textLabel||'원문 보기'):'')+(work.audioUrl?link(work.audioUrl,'YouTube에서 낭독 듣기'):'')+'</div></div>'+(work.audioUrl?youtubePlayer(work.audioUrl,work.title+' 낭독'):'')+'</li>';
   }).join('');
  };
  update();
@@ -730,6 +725,7 @@ function modernPage(params){
 }
 
 const manuscript={text:'',cols:3,rows:6,page:0,mode:'quarterTall'};
+const manuscriptGroupSize=3;
 function manuscriptLetters(text){
  const continuous=text.normalize('NFC').replace(/\s+/gu,'');
  if(typeof Intl.Segmenter==='function'){
@@ -742,7 +738,7 @@ function manuscriptPage(){
  document.title='나의 텍스트로 글자배치하기 | Sijo Maru';
  const button=(mode,label)=>'<button type="button" class="action" data-layout="'+mode+'">'+label+'</button>';
  const options=Object.entries(layouts).map(([key,item])=>button(key,item.label+' · '+item.cols+' × '+item.rows)).join('');
- app.innerHTML='<article class="personal-editor"><div class="personal-intro screen"><h1>나의 텍스트로 글자배치하기</h1><label for="personal-text">원고에 담을 텍스트</label><textarea id="personal-text" rows="4" placeholder="글을 쓰거나 붙여 넣으세요." spellcheck="false"></textarea><p>공백과 줄바꿈은 건너뛰고, 오른쪽 위부터 아래로 한 칸씩 채웁니다. 입력한 글은 이 창에서만 사용합니다.</p><fieldset class="personal-layouts"><legend>글자 배치</legend><div>'+options+button('custom','칸 수 직접 입력')+'</div></fieldset><div class="personal-dims" id="personal-dims" hidden><label>가로 <input id="personal-cols" type="number" min="1" max="100" step="1" inputmode="numeric"> 칸</label><label>세로 <input id="personal-rows" type="number" min="1" max="100" step="1" inputmode="numeric"> 칸</label><span role="status" id="personal-error"></span></div><div class="personal-controls"><label>종이 크기 <input id="personal-paper" type="range" min="60" max="140" step="5"></label><label>글씨 크기 <input id="personal-font" type="range" min="18" max="60"></label><button id="personal-print" type="button" class="action">원고 인쇄</button></div></div><div class="personal-pages screen"><span id="personal-count" aria-live="polite"></span><div><button type="button" id="personal-prev" class="action">이전 장</button><button type="button" id="personal-next" class="action">다음 장</button></div></div><div class="sheet grid-sheet" id="personal-sheet"><div class="lines" id="personal-lines"></div></div></article>';
+ app.innerHTML='<article class="personal-editor"><div class="personal-intro screen"><h1>나의 텍스트로 글자배치하기</h1><label for="personal-text">원고에 담을 텍스트</label><textarea id="personal-text" rows="4" placeholder="글을 쓰거나 붙여 넣으세요." spellcheck="false"></textarea><p>공백과 줄바꿈은 건너뛰고, 오른쪽 위부터 아래로 한 칸씩 채웁니다. 입력한 글은 이 창에서만 사용합니다.</p><fieldset class="personal-layouts"><legend>글자 배치</legend><div>'+options+button('custom','칸 수 직접 입력')+'</div></fieldset><div class="personal-dims" id="personal-dims" hidden><label>가로 <input id="personal-cols" type="number" min="1" max="100" step="1" inputmode="numeric"> 칸</label><label>세로 <input id="personal-rows" type="number" min="1" max="100" step="1" inputmode="numeric"> 칸</label><span role="status" id="personal-error"></span></div><div class="personal-controls"><label>종이 크기 <input id="personal-paper" type="range" min="60" max="140" step="5"></label><label>글씨 크기 <input id="personal-font" type="range" min="18" max="60"></label><button id="personal-print" type="button" class="action">원고 인쇄</button></div></div><div class="personal-pages screen"><span id="personal-count" aria-live="polite"></span><div><button type="button" id="personal-prev" class="action">이전 3장</button><button type="button" id="personal-next" class="action">다음 3장</button></div></div><div class="sheet grid-sheet" id="personal-sheet"><div class="lines" id="personal-lines"></div></div></article>';
  const field=$('#personal-text'), sheet=$('#personal-sheet'), lines=$('#personal-lines');
  const cols=$('#personal-cols'),rows=$('#personal-rows'),paper=$('#personal-paper'),font=$('#personal-font');
  const previous=$('#personal-prev'),next=$('#personal-next');
@@ -752,12 +748,17 @@ function manuscriptPage(){
  function draw(){
   const capacity=manuscript.cols*manuscript.rows;
   const total=Math.max(1,Math.ceil(letters.length/capacity));
-  manuscript.page=Math.min(manuscript.page,total-1);
-  $('#personal-count').textContent=letters.length+'자 · '+(manuscript.page+1)+' / '+total+'장';
+  const start=manuscript.page;
+  const end=Math.min(start+manuscriptGroupSize,total);
+  const range=start+1===end?String(end):(start+1)+'–'+end;
+  $('#personal-count').textContent=letters.length+'자 · '+range+' / '+total+'장';
   sheet.style.setProperty('--cols',manuscript.cols);sheet.style.setProperty('--rows',manuscript.rows);
   lines.style.setProperty('--fs',font.value+'px');lines.style.setProperty('--paper-scale',String(Number(paper.value)/140));
-  lines.innerHTML=foldPage(letters,capacity,manuscript.page,total);
-  previous.disabled=invalid||manuscript.page===0;next.disabled=invalid||manuscript.page+1>=total;
+  lines.style.setProperty('--preview-columns',Math.min(manuscriptGroupSize,total));
+  lines.dataset.group=String(total>1);
+  lines.dataset.wide=String(manuscript.cols>=6);
+  lines.innerHTML=Array.from({length:end-start},(_,offset)=>foldPage(letters,capacity,start+offset,total)).join('');
+  previous.disabled=invalid||start===0;next.disabled=invalid||end===total;
   $('#personal-print').disabled=invalid;
   app.querySelectorAll('[data-layout]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.layout===manuscript.mode)));
   $('#personal-dims').hidden=manuscript.mode!=='custom';
@@ -778,7 +779,7 @@ function manuscriptPage(){
  }});
  cols.oninput=applyDimensions;rows.oninput=applyDimensions;
  field.oninput=()=>{manuscript.text=field.value;letters=manuscriptLetters(field.value);manuscript.page=0;draw()};
- previous.onclick=()=>{manuscript.page--;draw()};next.onclick=()=>{manuscript.page++;draw()};
+ previous.onclick=()=>{manuscript.page-=manuscriptGroupSize;draw()};next.onclick=()=>{manuscript.page+=manuscriptGroupSize;draw()};
  paper.oninput=()=>{prefs.paperSize=Number(paper.value);savePrefs();draw()};
  font.oninput=()=>{prefs.size=Number(font.value);savePrefs();draw()};
  function printPages(){if(!invalid)lines.innerHTML=foldPages(letters,manuscript.cols*manuscript.rows)}
